@@ -166,7 +166,7 @@ test.describe('B20 — configurações', { tag: '@B20' }, () => {
     await page.getByTestId('sheet.menu').click();
     const [download] = await Promise.all([
       page.waitForEvent('download'),
-      page.getByTestId('sheet.export').click(),
+      page.getByRole('button', { name: 'Exportar ficha' }).click(),
     ]);
     expect(download.suggestedFilename()).toMatch(/\.grimorio\.json$/);
     const path = (await download.path())!;
@@ -182,7 +182,7 @@ test.describe('B20 — configurações', { tag: '@B20' }, () => {
     await page.getByTestId('sheet.menu').click();
     const [chooser] = await Promise.all([
       page.waitForEvent('filechooser'),
-      page.getByTestId('sheet.import').click(),
+      page.getByRole('button', { name: 'Importar ficha' }).click(),
     ]);
     await chooser.setFiles(path);
     await page.getByRole('button', { name: 'Sim, continuar' }).click();

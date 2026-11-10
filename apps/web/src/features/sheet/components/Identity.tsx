@@ -291,19 +291,12 @@ function SheetMenu({
           size="sm"
           className={item}
           onClick={() => void import('../transfer').then((m) => m.exportOpenSheet())}
-          data-testid="sheet.export"
         >
           <Download className="size-4" />
           {ts.exportSheet}
         </Button>
         {onImport ? (
-          <Button
-            variant="ghost"
-            size="sm"
-            className={item}
-            onClick={onImport}
-            data-testid="sheet.import"
-          >
+          <Button variant="ghost" size="sm" className={item} onClick={onImport}>
             <Upload className="size-4" />
             {ts.importSheet}
           </Button>
