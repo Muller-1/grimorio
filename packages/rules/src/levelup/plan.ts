@@ -137,11 +137,15 @@ export function levelUpSteps(
   const savedSub = sheet.progression?.subclassId;
   const subId = savedSub ?? opts.subclassId;
   const sub = subclassOf(p, subId);
-  const sc = p.spellcasting;
   const steps: LevelStep[] = [];
   const creation = sheet.creation;
 
   for (let level = from + 1; level <= to; level++) {
+    // Conjuração da classe ou, no Cavaleiro Místico e no Trapaceiro Arcano, da subclasse, que só
+    // vale a partir do nível da subclasse. (Valia em todos: subindo do 1 ao 3, o nível 2 pedia
+    // para trocar truque e magia, e escolher a subclasse mudava as telas que já tinham passado.)
+    const sc =
+      p.spellcasting ?? (sub && level >= (p.subclassLevels[0] ?? 3) ? sub.spellcasting : undefined);
     const choices: LevelChoiceSlot[] = [];
     const features: GainedFeature[] = [];
     const granted: LevelGains['grantedSpells'] = [];
@@ -200,8 +204,11 @@ export function levelUpSteps(
     const profTo = proficiencyBonusForLevel(level);
     if (profFrom !== profTo) gains.proficiency = { from: profFrom, to: profTo };
 
+    // Ficha feita à mão que escolhe agora, acima do 3, uma subclasse que conjura: começa do zero
+    // (truques, preparadas e espaços), não da diferença para o nível anterior.
+    const castingStartsHere = !p.spellcasting && subChosenHere;
     if (sc) {
-      const lists = [p.classId as string];
+      const lists = [p.spellcasting ? (p.classId as string) : sub!.spellcasting!.list];
       if (p.classId === 'bard' && level >= 10) lists.push('cleric', 'druid', 'wizard');
       let maxCircle = 0;
       if (sc.kind === 'pact') {
@@ -210,14 +217,14 @@ export function levelUpSteps(
         if (a.count !== b.count || a.circle !== b.circle) gains.pact = { from: a, to: b };
         maxCircle = b.circle;
       } else {
-        const a = slotTable(sc.kind, level - 1);
+        const a = castingStartsHere ? slotTable(sc.kind, 0) : slotTable(sc.kind, level - 1);
         const b = slotTable(sc.kind, level);
         b.forEach((n, i) => {
           if (n !== a[i]) gains.slots.push({ circle: i + 1, from: a[i] ?? 0, to: n });
           if (n > 0) maxCircle = i + 1;
         });
       }
-      const c0 = sc.cantrips?.[level - 2] ?? 0;
+      const c0 = castingStartsHere ? 0 : (sc.cantrips?.[level - 2] ?? 0);
       const c1 = sc.cantrips?.[level - 1] ?? 0;
       if (c1 !== c0) {
         gains.cantrips = { from: c0, to: c1 };
@@ -236,7 +243,7 @@ export function levelUpSteps(
           required: false,
         });
       }
-      const p0 = sc.prepared[level - 2] ?? 0;
+      const p0 = castingStartsHere ? 0 : (sc.prepared[level - 2] ?? 0);
       const p1 = sc.prepared[level - 1] ?? 0;
       if (p1 !== p0) {
         gains.prepared = { from: p0, to: p1 };

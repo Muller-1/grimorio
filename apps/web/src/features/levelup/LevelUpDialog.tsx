@@ -6,6 +6,7 @@ import {
   levelUpSteps,
   progressionFor,
   type LevelStep,
+  sheetNeedsBookSubclasses,
 } from '@grimorio/rules';
 import { spellById } from '@grimorio/rules/spells-data';
 import { ABILITY_KEYS, type AbilityKey, type LevelChoice, type LocalSheet } from '@grimorio/shared';
@@ -24,16 +25,20 @@ import { t } from '@/lib/i18n';
 import { tl } from '@/lib/i18n/levelup';
 import { cn } from '@/lib/utils';
 import { newId } from '@/ports/ids';
+import { useClassBookSubclasses } from '@/features/sheet/book-subclasses';
 import { ChoiceEditor, type ChoiceContext } from './ChoiceEditor';
 import { emptyDraft, isComplete, toInputs, type LevelDraft } from './state';
 
-type Phase = { kind: 'count' } | { kind: 'page'; index: number } | { kind: 'summary' };
+/** `id` guarda QUAL tela é (nível e escolha): se as telas mudam, ela continua na mesma. */
+type Phase = { kind: 'count' } | { kind: 'page'; index: number; id?: string } | { kind: 'summary' };
 
 /**
  * Tudo numa tela só ficava ruim de ler: cada nível vira várias telas curtas. A
  * subclasse vem antes (ela muda o que se ganha), depois o que ganhou, depois uma escolha por tela.
  */
 type Page = { level: number; kind: 'gains' } | { level: number; kind: 'choice'; key: string };
+
+const pageId = (p: Page) => `${p.level}:${p.kind === 'gains' ? 'gains' : p.key}`;
 
 function pagesOf(steps: LevelStep[]): Page[] {
   return steps.flatMap((step): Page[] => {
@@ -183,7 +188,13 @@ function HpChoice({
       <div className="min-w-0 flex-1">
         <p className="text-xs font-semibold text-muted">{tl.hp}</p>
         <p className="font-display text-xl font-bold">
-          <span data-testid="levelup.hp.value" data-value={total}>
+          <span
+            // O valor rolado aparece com o mesmo efeito da rolagem de dados (desliga com as animações).
+            key={rolled ?? 'media'}
+            className={rolled === undefined ? undefined : 'animate-roll-pop'}
+            data-testid="levelup.hp.value"
+            data-value={total}
+          >
             +{total}
           </span>
         </p>
@@ -238,7 +249,12 @@ export default function LevelUpDialog({ onClose }: { onClose: () => void }) {
   const optionsKey = JSON.stringify(
     allPicks.filter((c) => c.kind === 'option' && c.id?.includes(':')).map((c) => c.id),
   );
+  // Subclasses do livro da classe (ADR-018): chegam sob demanda; o plano é refeito quando chegam.
+  const subclassesLoaded = useClassBookSubclasses(
+    hasClass ? sheet.progression?.classId : classId || undefined,
+  );
   const steps = useMemo(() => {
+    void subclassesLoaded; // o plano lê as subclasses registradas: refaz quando chegam
     const options = Object.fromEntries(
       (JSON.parse(optionsKey) as string[]).map((id) => id.split(':') as [string, string]),
     );
@@ -247,7 +263,7 @@ export default function LevelUpDialog({ onClose }: { onClose: () => void }) {
       ...(subclassId ? { subclassId } : {}),
       options,
     });
-  }, [sheet, target, hasClass, classId, subclassId, optionsKey]);
+  }, [sheet, target, hasClass, classId, subclassId, optionsKey, subclassesLoaded]);
   const progression = progressionFor(sheet, hasClass ? undefined : classId || undefined);
 
   const preview = useMemo(() => {
@@ -293,6 +309,26 @@ export default function LevelUpDialog({ onClose }: { onClose: () => void }) {
   };
 
   // ---------- 1) quantos níveis ----------
+  // Ficha com subclasse do livro que não chegou (sem internet, site atualizado no meio): subir
+  // de nível assim gravaria os níveis sem as características dela. Espera ou avisa.
+  if (hasClass && sheetNeedsBookSubclasses(sheet.progression)) {
+    return (
+      <Dialog
+        open
+        onOpenChange={(o) => !o && onClose()}
+        title={tl.title}
+        {...(subclassesLoaded ? { description: tl.subclassUnavailable } : {})}
+        footer={
+          <Button variant="ghost" onClick={onClose}>
+            {tl.cancel}
+          </Button>
+        }
+      >
+        {subclassesLoaded ? null : <p className="text-sm text-muted">{tl.subclassLoading}</p>}
+      </Dialog>
+    );
+  }
+
   if (phase.kind === 'count') {
     const maxCount = 20 - from;
     return (
@@ -526,11 +562,16 @@ export default function LevelUpDialog({ onClose }: { onClose: () => void }) {
 
   // ---------- 2) telas de cada nível ----------
   const pages = pagesOf(steps);
-  const page = pages[Math.min(phase.index, pages.length - 1)];
+  // Uma escolha (a subclasse, por exemplo) pode mudar as telas: acha de novo a tela atual pela
+  // identidade, para ela não "sumir" nem trocar por outra.
+  const found = phase.id ? pages.findIndex((x) => pageId(x) === phase.id) : -1;
+  const at = found >= 0 ? found : Math.min(phase.index, pages.length - 1);
+  const goTo = (i: number) => setPhase({ kind: 'page', index: i, id: pageId(pages[i]!) });
+  const page = pages[at];
   const step = page ? steps.find((x) => x.level === page.level) : undefined;
   if (!page || !step || !progression) return null;
   const draft = draftOf(step.level);
-  const last = phase.index >= pages.length - 1;
+  const last = at >= pages.length - 1;
   const slot = page.kind === 'choice' ? step.choices.find((c) => c.key === page.key) : undefined;
   const blocked = slot ? !isComplete(slot, draft) : false;
   const levelPages = pages.filter((x) => x.level === step.level);
@@ -560,15 +601,11 @@ export default function LevelUpDialog({ onClose }: { onClose: () => void }) {
       footer={
         <>
           <span className="mr-auto self-center text-xs text-muted">
-            {tl.stepOf(phase.index + 1, pages.length)}
+            {tl.stepOf(at + 1, pages.length)}
           </span>
           <Button
             variant="ghost"
-            onClick={() =>
-              setPhase(
-                phase.index === 0 ? { kind: 'count' } : { kind: 'page', index: phase.index - 1 },
-              )
-            }
+            onClick={() => (at === 0 ? setPhase({ kind: 'count' }) : goTo(at - 1))}
           >
             <ArrowLeft className="size-4" />
             {tl.back}
@@ -576,9 +613,7 @@ export default function LevelUpDialog({ onClose }: { onClose: () => void }) {
           <Button
             variant="primary"
             disabled={blocked}
-            onClick={() =>
-              setPhase(last ? { kind: 'summary' } : { kind: 'page', index: phase.index + 1 })
-            }
+            onClick={() => (last ? setPhase({ kind: 'summary' }) : goTo(at + 1))}
             data-testid="levelup.next"
           >
             {last ? tl.toSummary : tl.next}
@@ -594,7 +629,7 @@ export default function LevelUpDialog({ onClose }: { onClose: () => void }) {
               key={i}
               className={cn(
                 'h-1.5 flex-1 rounded-full',
-                i < phase.index ? 'bg-accent/60' : i === phase.index ? 'bg-accent' : 'bg-surface-2',
+                i < at ? 'bg-accent/60' : i === at ? 'bg-accent' : 'bg-surface-2',
               )}
             />
           ))}
@@ -619,8 +654,8 @@ export default function LevelUpDialog({ onClose }: { onClose: () => void }) {
               className="rounded-md bg-surface-2 px-3 py-2 text-sm"
               data-testid="levelup.after-gains"
             >
-              {choicePages.some((x) => pages.indexOf(x) > phase.index)
-                ? tl.choicesNext(choicePages.filter((x) => pages.indexOf(x) > phase.index).length)
+              {choicePages.some((x) => pages.indexOf(x) > at)
+                ? tl.choicesNext(choicePages.filter((x) => pages.indexOf(x) > at).length)
                 : step.choices.length === 0
                   ? tl.nothingToChoose
                   : tl.allChosen}
@@ -631,7 +666,8 @@ export default function LevelUpDialog({ onClose }: { onClose: () => void }) {
             <p className="text-sm font-semibold text-muted">
               {tl.choiceOf(choiceIndex + 1, choicePages.length)}
             </p>
-            <ChoiceEditor slot={slot} ctx={ctx} standalone />
+            {/* Um editor por escolha: o estado da lista (busca, círculo) não passa de uma tela para a outra. */}
+            <ChoiceEditor key={slot.key} slot={slot} ctx={ctx} standalone />
             {blocked ? (
               <p role="status" className="text-sm text-danger">
                 {tl.pending(1)}
