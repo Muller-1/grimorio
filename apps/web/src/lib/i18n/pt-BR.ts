@@ -704,7 +704,7 @@ export const ptBR = {
       srdAttribution:
         'This work includes material from the System Reference Document 5.2 ("SRD 5.2") by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.',
       srdNote:
-        'Os nomes de regras seguem a edição brasileira do Livro do Jogador; as descrições, resumos e textos das magias foram escritos para o site a partir do SRD 5.2 e foram adaptados (resumidos, traduzidos e com as medidas em metros). Além do SRD, o site traz do Livro do Jogador, marcados "Do livro", magias, talentos (Origem, Gerais, Estilo de Luta e Dádivas Épicas) e antecedentes que ele não inclui: as regras — círculos, alcances, dados, salvaguardas, pré-requisitos, atributos — seguem o livro, mas cada texto foi escrito com palavras próprias, e nenhum texto dos livros é reproduzido. O que o site ainda não traz entra como "Outro (do livro)", preenchido pelo jogador.',
+        'Os nomes de regras seguem a edição brasileira do Livro do Jogador; as descrições, resumos e textos das magias foram escritos para o site a partir do SRD 5.2 e foram adaptados (resumidos, traduzidos e com as medidas em metros). Além do SRD, o site traz do Livro do Jogador, marcados "Do livro", magias, talentos (Origem, Gerais, Estilo de Luta e Dádivas Épicas), antecedentes, subclasses e equipamento (armas, armaduras e itens do catálogo, com os números do livro) que ele não inclui: as regras — círculos, alcances, dados, salvaguardas, pré-requisitos, atributos — seguem o livro, mas cada texto foi escrito com palavras próprias, e nenhum texto dos livros é reproduzido. O que o site ainda não traz entra como "Outro (do livro)", preenchido pelo jogador.',
       trademark:
         'Projeto independente, sem vínculo com a Wizards of the Coast nem com as editoras dos livros no Brasil.',
     },
@@ -779,6 +779,7 @@ export const ptBR = {
           title: 'O que fica no seu aparelho',
           body: [
             'A ficha, os atalhos de dados e as preferências de tema, animações e fonte ficam guardados no armazenamento local do seu navegador. Eles nunca saem do seu aparelho. Em Configurações, você pode exportar tudo num arquivo ou apagar a qualquer momento.',
+            'Exportar a ficha baixa um arquivo .json no seu aparelho. Importar lê o arquivo que você escolher, dentro do seu navegador: ele não é enviado para lugar nenhum.',
           ],
         },
         {
@@ -864,6 +865,7 @@ export const ptBR = {
           title: 'O que fica no seu aparelho',
           body: [
             'A ficha avulsa, os atalhos de dados, as preferências de tema, animações e fonte, o rascunho do assistente de criação e uma cópia das fichas da conta ficam no armazenamento local do seu navegador. Em Configurações, você pode exportar tudo num arquivo ou apagar a qualquer momento.',
+            'Exportar uma ficha baixa um arquivo .json no seu aparelho. Importar lê o arquivo dentro do seu navegador. A ficha só vai para a nossa API se você escolher guardá-la na conta (importando o arquivo em Meus personagens ou usando "Guardar na minha conta" com a ficha avulsa); a partir daí ela é tratada como as outras fichas da conta.',
           ],
         },
         {
