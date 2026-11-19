@@ -1,4 +1,4 @@
-import { parseSheetFile, type CharacterSummary } from '@grimorio/shared';
+import { parseSheetFile, type CharacterSummary, type LocalSheet } from '@grimorio/shared';
 import { CloudUpload, HardDrive, LogIn, Plus, ScrollText, Trash2, Upload } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
@@ -13,12 +13,19 @@ import { t } from '@/lib/i18n';
 import { pickJsonFile } from '@/lib/pick-file';
 import { newId } from '@/ports/ids';
 import { createCharacter, deleteCharacter, listCharacters } from './api';
+import { localSheetForAccount } from './local-to-account';
 import { forgetCachedCharacter, hasUnsyncedChanges } from './sync';
 
 type ListState =
   { kind: 'loading' } | { kind: 'failed' } | { kind: 'ready'; items: CharacterSummary[] };
 
-function LocalSheetCard() {
+function LocalSheetCard({
+  onSend,
+  sending,
+}: {
+  onSend: (() => void) | undefined;
+  sending: boolean;
+}) {
   const c = t.characters;
   return (
     <section className="rounded-xl border border-dashed border-border-strong bg-surface p-4">
@@ -27,9 +34,24 @@ function LocalSheetCard() {
         {c.localTitle}
       </h2>
       <p className="mt-1 text-sm text-muted">{c.localText}</p>
-      <Button asChild size="sm" className="mt-3">
-        <Link to="/ficha">{c.localOpen}</Link>
-      </Button>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <Button asChild size="sm">
+          <Link to="/ficha">{c.localOpen}</Link>
+        </Button>
+        {onSend ? (
+          <Button
+            size="sm"
+            variant="ghost"
+            disabled={sending}
+            onClick={onSend}
+            data-testid="characters.local-send"
+          >
+            <CloudUpload className="size-4" aria-hidden="true" />
+            {sending ? c.localSending : c.localSend}
+          </Button>
+        ) : null}
+      </div>
+      {onSend ? <p className="mt-2 text-xs text-muted">{c.localSendHint}</p> : null}
     </section>
   );
 }
@@ -102,7 +124,20 @@ export default function CharactersPage() {
   const [importing, setImporting] = useState(false);
   const navigate = useNavigate();
 
-  // Ficha exportada (.json) vira uma ficha nova na conta, com id novo: nunca sobrescreve outra.
+  // Ficha de fora (arquivo ou a avulsa do navegador) vira uma ficha nova na conta, com id novo:
+  // nunca sobrescreve outra. Enquanto grava, os dois botões ficam parados (sem clique duplo).
+  const saveAsNew = (sheet: LocalSheet, done: (name: string) => string) => {
+    setImporting(true);
+    const id = newId();
+    void createCharacter(id, sheet).then((result) => {
+      setImporting(false);
+      if (result.ok) {
+        toast(done(sheet.identity.name || c.unnamed), 'success');
+        void navigate(`/personagem?id=${id}`);
+      } else if (result.error?.code === 'LIMIT_EXCEEDED') toast(c.limit, 'danger');
+      else toast(c.importSaveFailed, 'danger');
+    });
+  };
   const importSheet = () =>
     pickJsonFile((text) => {
       const sheet = parseSheetFile(text);
@@ -110,17 +145,18 @@ export default function CharactersPage() {
         toast(c.importFailed, 'danger');
         return;
       }
-      setImporting(true);
-      const id = newId();
-      void createCharacter(id, sheet).then((result) => {
-        setImporting(false);
-        if (result.ok) {
-          toast(c.imported(sheet.identity.name || c.unnamed), 'success');
-          void navigate(`/personagem?id=${id}`);
-        } else if (result.error?.code === 'LIMIT_EXCEEDED') toast(c.limit, 'danger');
-        else toast(c.importSaveFailed, 'danger');
-      });
+      saveAsNew(sheet, c.imported);
     });
+  const sendLocal = () => {
+    const sheet = localSheetForAccount();
+    if (!sheet) {
+      toast(c.importFailed, 'danger');
+      return;
+    }
+    saveAsNew(sheet, c.localSent);
+  };
+  // Só oferece quando há uma ficha avulsa de verdade (não em branco) e a pessoa está na conta.
+  const canSendLocal = status === 'signed-in' && localSheetForAccount() !== null;
   useEffect(() => {
     if (status !== 'signed-in') return;
     let cancelled = false;
@@ -257,7 +293,7 @@ export default function CharactersPage() {
     <div className="mx-auto max-w-4xl space-y-5 px-4 py-8">
       {header}
       {body}
-      <LocalSheetCard />
+      <LocalSheetCard onSend={canSendLocal ? sendLocal : undefined} sending={importing} />
       <Dialog
         open={removing !== null}
         onOpenChange={(open) => !open && setRemoving(null)}

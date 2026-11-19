@@ -495,6 +495,10 @@ export const ptBR = {
     localTitle: 'Ficha deste navegador',
     localText: 'A ficha avulsa, salva só aqui, continua disponível — com ou sem conta.',
     localOpen: 'Abrir ficha do navegador',
+    localSend: 'Guardar na minha conta',
+    localSending: 'Guardando…',
+    localSendHint: 'Cria uma cópia na conta. A ficha deste navegador continua aqui, sem mudar.',
+    localSent: (name: string) => `${name} foi guardada na conta.`,
     signedOutTitle: 'Entre para guardar fichas na conta',
     signedOutText:
       'Sem conta, você ainda pode criar um personagem com o assistente: ele fica salvo neste navegador.',
