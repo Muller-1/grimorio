@@ -10,6 +10,7 @@
 | Commit    | O quê                                                                                                   |
 | --------- | ------------------------------------------------------------------------------------------------------- |
 | `8cdbca1` | **4.1** Meus personagens: "Guardar na minha conta" para a ficha avulsa do navegador. Só o site.         |
+| `2c312e3` | **Servidor acordado:** gatilho agendado do Worker chama `/health` a cada 10 min, das 09h à 01h (Brasília). Entra no ar no próximo push na `main`. |
 | `d1220e1` | Créditos citam subclasses e equipamento "Do livro"; privacidade explica exportar/importar a ficha (.json). Data legal: 19/11/2026. |
 
 Conferido em `8cdbca1` e `d1220e1`: `pnpm check` (781 testes), `format:check`, `build`, `size`.
@@ -21,12 +22,16 @@ Como rodar nesta máquina (não há `pnpm` nem `corepack`): `npx -y pnpm@10.28.0
 
 ## Decisões que faltam (suas)
 
-1. **5.1 — onde a rolagem acontece.** Ver a seção abaixo. Sem resposta, o plano usa a opção A.
+1. ~~5.1 — onde a rolagem acontece.~~ **Decidido em 19/11: no aparelho (escolha A).**
 2. **5.3 — o que a visão geral mostra.** Ver a seção abaixo. Sem resposta, o plano usa os seis campos.
 3. **Publicar:** a 4.1 e os textos podem subir sozinhos (só site). O 5.1 e o 5.3 mexem na API e no
    banco: o push só depois do seu ok, com a API subindo antes do site.
 
 ## 5.1 — Histórico de rolagens da mesa (grande: API e banco)
+
+**Decidido: escolha A (o aparelho manda a rolagem pronta).** A escolha B fica descrita só como registro.
+As opções de histórico (ligado, quem vê, rolagem só para a mestre) passam a ser da tela de
+configuração da mesa: ver `docs/plano-configuracao-da-mesa.md`.
 
 Hoje o histórico existe só no navegador (`features/dice/store.ts`, `RollEntry`). Não há tabela de
 rolagens. O plano de escala (seção 2.4) previa `campaign_rolls` e `visibility`.
@@ -88,6 +93,8 @@ e o 5.3 foram pensados para ficar na página da campanha, fora da `/ficha`.
 
 ## Ordem sugerida para retomar
 
-1. Abrir `/personagens` logado e conferir a 4.1; se estiver bom, pedir o push da 4.1 e dos textos.
-2. Responder as decisões 1 e 2.
-3. 5.1 (API antes, depois o site), depois 5.3.
+1. Abrir `/personagens` logado e conferir a 4.1; se estiver bom, pedir o push da 4.1, dos textos e
+   do gatilho do servidor. Depois do push, conferir em Workers & Pages → `grimorio` → Settings →
+   Trigger Events se o gatilho aparece, e nos Logs se a API respondeu `/health`.
+2. Responder as decisões do plano da mesa (`docs/plano-configuracao-da-mesa.md`) e a 2 daqui (5.3).
+3. Configuração da mesa e o 5.1 juntos (o histórico de rolagens usa as opções da mesa), depois o 5.3.
