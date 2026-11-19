@@ -19,4 +19,9 @@
   // Não apaga as variáveis criadas no painel (API_ORIGIN) a cada publicação.
   "keep_vars": true,
   "observability": { "enabled": true },
+  // Mantém a API do Render acordada (ela dorme após 15 min sem pedido): o Worker chama /health a
+  // cada 10 min, das 09h à 01h no horário de Brasília (cron da Cloudflare é em UTC: 12h–04h).
+  // Isso gasta ~480 das 750 horas grátis do Render por mês. Para ficar 24h, troque por
+  // "*/10 * * * *" (gasta ~744: só cabe um serviço grátis na conta). Detalhes: docs/monitoramento.md.
+  "triggers": { "crons": ["*/10 12-23,0-3 * * *"] },
 }

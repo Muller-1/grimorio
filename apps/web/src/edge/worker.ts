@@ -4,6 +4,7 @@
  * `/api/*` (`run_worker_first`) e leva o pedido até a API.
  */
 import { proxyToApi, type ApiProxyEnv } from './api-proxy';
+import { keepApiAwake } from './keep-awake';
 
 export interface SiteEnv extends ApiProxyEnv {
   /** Os arquivos do site (binding "ASSETS" do wrangler.jsonc). */
@@ -19,5 +20,10 @@ export default {
     const { pathname } = new URL(request.url);
     // Fora de /api a Cloudflare nem chama o Worker; o ASSETS aqui é só por garantia.
     return isApiPath(pathname) ? proxyToApi(request, env) : env.ASSETS.fetch(request);
+  },
+
+  /** Gatilho agendado (wrangler.jsonc, `triggers.crons`): mantém a API do Render acordada. */
+  async scheduled(_controller: unknown, env: SiteEnv): Promise<void> {
+    await keepApiAwake(env);
   },
 };
