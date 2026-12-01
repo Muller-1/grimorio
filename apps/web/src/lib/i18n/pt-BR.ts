@@ -669,10 +669,60 @@ export const ptBR = {
       lead: 'O Grimório é gratuito, sem anúncios e sem nenhuma função bloqueada. Ele é mantido por quem joga e pode apoiar.',
       button: (platform: string) => `Apoiar pelo ${platform}`,
       buttonGeneric: 'Apoiar o projeto',
-      soon: 'A plataforma de apoio ainda está sendo escolhida. Enquanto isso, a melhor ajuda é usar o site na sua mesa e relatar qualquer problema que encontrar.',
+      soon: 'A campanha de apoio no Apoia.se abre em breve. Enquanto isso, a melhor ajuda é usar o site na sua mesa e contar o que achou pelo link "Problemas e sugestões".',
+      tiersTitle: 'Níveis de apoio',
+      tiersNote:
+        'As recompensas são só visuais e de reconhecimento, e chegam aos poucos: primeiro o mural e a insígnia. Cada nível inclui tudo dos anteriores.',
+      perMonth: (value: number) => `R$ ${value}/mês`,
+      tiers: [
+        {
+          id: 'truque',
+          circle: 'Magia de truque',
+          name: 'Truque',
+          value: 5,
+          quote:
+            'Pequeno, simples e dá para usar todo dia. Seu apoio é o truque que mantém a chama do Grimório acesa.',
+          perks: ['Nome no Mural de Apoiadores', 'Insígnia de apoiador'],
+        },
+        {
+          id: 'misseis',
+          circle: '1º círculo',
+          name: 'Mísseis Mágicos',
+          value: 10,
+          quote:
+            'Não precisa rolar ataque: Mísseis Mágicos sempre acertam. Seu apoio também cai certinho todo mês.',
+          perks: ['Tudo do Truque', 'Cores e estilos exclusivos para os dados'],
+        },
+        {
+          id: 'bola-de-fogo',
+          circle: '3º círculo',
+          name: 'Bola de Fogo',
+          value: 20,
+          quote: 'Dano em área: seu apoio atinge todo mundo que abre uma ficha no Grimório.',
+          perks: [
+            'Tudo dos níveis anteriores',
+            'Molduras de retrato e fundos de ficha exclusivos',
+            'Voto no que vai ser feito a seguir (no Discord)',
+          ],
+        },
+        {
+          id: 'desejo',
+          circle: '9º círculo',
+          name: 'Desejo',
+          value: 50,
+          quote:
+            'A magia mais poderosa do livro. Você ajuda a escrever as próximas páginas do Grimório.',
+          perks: [
+            'Tudo dos níveis anteriores',
+            'Acesso antecipado às ferramentas novas',
+            'Nome em destaque nos créditos',
+            'Sugerir o nome de um conjunto de dados',
+          ],
+        },
+      ],
       where: 'Para onde vai o apoio',
       whereText:
-        'Domínio, hospedagem e, quando existirem contas, o servidor e o banco de dados. Apoiar nunca libera funções extras.',
+        'Hoje o Grimório roda em planos gratuitos: o servidor dorme quando ninguém usa e leva alguns segundos para acordar. O apoio paga as melhorias conforme o site cresce: servidor sempre ligado e mais rápido, banco de dados maior e o domínio. Apoiar nunca libera funções do site.',
     },
     credits: {
       title: 'Licença e créditos',
@@ -757,6 +807,13 @@ export const ptBR = {
             'Numa campanha, quem a conduz (a mestre) vê a ficha inteira dos personagens que você puser na mesa e pode mudar o estado de jogo deles, como dano, cura e condições; os outros jogadores veem só um resumo. Combine com o seu grupo antes de pôr uma ficha na mesa. Você pode tirá-la ou sair da campanha quando quiser. O que está em cada nível de visão está na Política de privacidade.',
           ],
           accountsOnly: true,
+        },
+        {
+          title: 'Apoio',
+          body: [
+            'O apoio ao Grimório é feito pelo Apoia.se, que cuida da cobrança, do cancelamento e de reembolsos, pelas regras da própria plataforma.',
+            'Apoiar não compra funções: o site continua grátis para todos. As recompensas são visuais e de reconhecimento, chegam aos poucos e podem mudar. O acesso antecipado a uma ferramenta nova não tem prazo garantido, e depois desse período ela abre para todos.',
+          ],
         },
         {
           title: 'Mudanças nestes termos',

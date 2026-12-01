@@ -10,6 +10,7 @@ import {
   openThemeOptions,
   PAGES,
   rollBy,
+  seriousA11yViolations,
   test,
 } from '../support/bot';
 
@@ -21,6 +22,21 @@ test.describe('B1 — fumaça', { tag: '@B1' }, () => {
       await expect(page.locator('h1').first()).toBeVisible();
     });
   }
+
+  test('Apoie mostra os quatro níveis, do Truque ao Desejo, sem falha de acessibilidade', async ({
+    page,
+  }) => {
+    await openPage(page, '/apoie');
+    for (const [id, price] of [
+      ['truque', 'R$ 5/mês'],
+      ['misseis', 'R$ 10/mês'],
+      ['bola-de-fogo', 'R$ 20/mês'],
+      ['desejo', 'R$ 50/mês'],
+    ] as const) {
+      await expect(page.getByTestId(`support.tier.${id}`)).toContainText(price);
+    }
+    expect(await seriousA11yViolations(page)).toEqual([]);
+  });
 
   test('página que não existe responde 404 e mostra o aviso, sem erro', async ({ page }) => {
     expected404('/nao-existe');

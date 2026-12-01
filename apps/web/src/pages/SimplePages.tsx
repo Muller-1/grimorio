@@ -98,6 +98,29 @@ export function SupportPage() {
         <p className="rounded-lg border border-border bg-surface p-4 text-muted">{s.soon}</p>
       )}
       <section>
+        <h2 className="font-display text-lg font-bold">{s.tiersTitle}</h2>
+        <p className="mt-2 text-muted">{s.tiersNote}</p>
+        <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+          {s.tiers.map((tier) => (
+            <li
+              key={tier.id}
+              className="flex flex-col gap-2 rounded-lg border border-border bg-surface p-4"
+              data-testid={`support.tier.${tier.id}`}
+            >
+              <span className="label-caps text-xs tracking-[0.12em]">{tier.circle}</span>
+              <h3 className="font-display text-lg font-bold">{tier.name}</h3>
+              <p className="font-display text-2xl font-bold">{s.perMonth(tier.value)}</p>
+              <p className="text-sm text-muted">{tier.quote}</p>
+              <ul className="space-y-1 border-t border-border pt-2 text-sm">
+                {tier.perks.map((perk) => (
+                  <li key={perk}>{perk}</li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section>
         <h2 className="font-display text-lg font-bold">{s.where}</h2>
         <p className="mt-2 text-muted">{s.whereText}</p>
       </section>
