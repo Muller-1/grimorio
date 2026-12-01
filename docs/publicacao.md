@@ -62,15 +62,17 @@ Variables and secrets). Depois de mudar, publique de novo (um `git push`, ou
 
 Só links `https://` são aceitos. Sem valor, o site mostra que o canal ainda não existe.
 
-**Relatar problema pelo GitHub** (o mais simples): use as issues do próprio repositório.
-`{pagina}` e `{versao}` são trocados pela página e pela versão do site:
+**Relatar problema pelo Google Forms** (o que está em uso): quem relata não precisa de conta.
+O formulário e a planilha de respostas são criados pelo script
+[`relatos/criar-formulario.gs`](relatos/criar-formulario.gs) (instruções no topo dele). Ele
+mostra a linha `VITE_REPORT_URL=…` pronta: o link já vem com os campos "Página" e "Versão do
+site" preenchidos com `{pagina}` e `{versao}`, que o site troca pela página e pela versão.
+
+Alternativa: as issues do GitHub (quem relata precisa de conta lá):
 
 ```
 https://github.com/SEU-USUARIO/grimorio/issues/new?title=Problema%20em%20{pagina}&body=Vers%C3%A3o%3A%20{versao}%0A%0AO%20que%20aconteceu%3F
 ```
-
-(Quem relata precisa de conta no GitHub. Um Google Forms também serve: sem os marcadores, a
-página e a versão vão no fim do link como `?pagina=…&versao=…`.)
 
 ## 4. Ligar o monitor B14
 

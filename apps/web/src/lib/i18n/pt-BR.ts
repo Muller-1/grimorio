@@ -120,7 +120,7 @@ export const ptBR = {
   },
   footer: {
     start: 'Primeiros passos',
-    report: 'Relatar problema',
+    report: 'Problemas e sugestões',
     reportSoon: 'O canal de relatos ainda não foi configurado.',
     credits: 'Créditos',
     terms: 'Termos',
@@ -663,7 +663,7 @@ export const ptBR = {
     initialVersion: 'Versão inicial, válida enquanto o site não tem contas',
     contactTitle: 'Contato',
     contactEmailLead: 'Escreva para',
-    contactReport: 'Use o link "Relatar problema" no rodapé de qualquer página.',
+    contactReport: 'Use o link "Problemas e sugestões" no rodapé de qualquer página.',
     support: {
       title: 'Apoie o projeto',
       lead: 'O Grimório é gratuito, sem anúncios e sem nenhuma função bloqueada. Ele é mantido por quem joga e pode apoiar.',
@@ -796,9 +796,9 @@ export const ptBR = {
           ],
         },
         {
-          title: 'Relatar problema',
+          title: 'Problemas e sugestões',
           body: [
-            'O link "Relatar problema" abre um serviço externo e envia junto só o endereço da página e a versão do site. O que você escrever lá segue a política daquele serviço.',
+            'O link "Problemas e sugestões" abre um formulário do Google Forms e envia junto só o endereço da página e a versão do site. O formulário não pede login; o que você escrever lá (e o e-mail, se quiser deixar um para resposta) fica numa planilha do Google que só o responsável pelo site lê, e segue também a política de privacidade do Google.',
           ],
         },
         {
