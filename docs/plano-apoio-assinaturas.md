@@ -1,6 +1,6 @@
 # Plano: apoio por assinatura (Apoia.se) e recompensas no site
 
-- **Data:** 01/12/2026. Status: **proposta, esperando as decisões da seção 9.**
+- **Data:** 01/12/2026. Status: **aprovado em 01/12/2026** (decisões na seção 9).
 - **Escopo:** fazer o apoio mensal funcionar de ponta a ponta — cobrança, saber no site quem
   apoia e em qual nível, e as recompensas visuais. As ferramentas futuras (mesa digital,
   criação de bonecos…) ficam **fora**: daqui só sai o "portão" que um dia vai liberá-las.
@@ -194,17 +194,17 @@ diante podem dizer "chegando" nos cartões até ficarem prontas.
   orçamento de consultas e a regra "apoio nunca libera função".
 - README (lista de ADRs), `docs/publicacao.md` (variáveis novas) e status do Projeto.
 
-## 9. Decisões que faltam (suas)
+## 9. Decisões (01/12/2026)
 
-1. **Plataforma:** Apoia.se agora (sugerido) ou já pagamento próprio?
-2. **E-mail:** só o e-mail da conta Google (sugerido, seguro e simples) — tudo bem pedir aos
-   apoiadores que usem o mesmo e-mail no Apoia.se?
-3. **Nível pelo valor pago** (R$ 12 = Mísseis Mágicos) — ok?
-4. **Carência até o dia 5** do mês seguinte — ok, ou outro dia?
-5. **Mural e insígnia desligados por padrão** (a pessoa liga) — ok? E a insígnia pode aparecer
-   para os colegas na mesa?
-6. **Voto e nome de conjunto de dados** pelo Apoia.se/Discord, sem código — ok?
-7. **Nomes dos níveis:** magias (Truque · Mísseis · Bola de Fogo · Desejo) ou a linha dourada
-   (Marca-Página · Tinteiro · Selo de Lacre · Encadernação Dourada)?
-8. **Meta:** qual o custo mensal real hoje (domínio, e o Render pago quando chegar) para a frase
-   "N apoiadores mantêm o servidor ligado"?
+1. **Plataforma:** Apoia.se, no **CPF** do Gustavo. O MEI dele (Treinamento em informática) não
+   cobre a atividade, e o CNAE de portal/conteúdo (6319-4/00) não é permitido ao MEI. Rever com
+   um contador quando o apoio passar de ~R$ 1.000–1.500 por mês (ME no Simples).
+2. **E-mail:** só o da conta Google.
+3. **Nível pelo valor pago:** sim.
+4. **Carência:** até o dia 5 do mês seguinte.
+5. **Mural e insígnia:** desligados por padrão; a insígnia pode aparecer para os colegas na mesa.
+6. **Voto e nome de conjunto de dados:** no Discord (sem código no site).
+7. **Nomes dos níveis:** magias (Truque · Mísseis Mágicos · Bola de Fogo · Desejo).
+8. **Meta:** hoje o site roda em planos gratuitos, sem custo. Não há meta em número: a página
+   diz que o apoio paga as melhorias de servidor conforme o site cresce. Quando houver custo
+   real, entra a frase "N apoiadores mantêm o servidor" (`VITE_SUPPORT_GOAL`).
