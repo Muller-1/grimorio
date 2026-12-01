@@ -875,6 +875,12 @@ export const ptBR = {
           ],
         },
         {
+          title: 'Problemas e sugestões',
+          body: [
+            'O link "Problemas e sugestões" abre um formulário do Google Forms e envia junto só o endereço da página e a versão do site. O formulário não pede login; o que você escrever lá (e o e-mail, se quiser deixar um para resposta) fica numa planilha do Google que só o responsável pelo site lê, e segue também a política de privacidade do Google.',
+          ],
+        },
+        {
           title: 'Crianças e adolescentes',
           body: [
             'As contas estão em fase de testes. As regras para contas de menores de idade serão definidas, com revisão jurídica, antes de as contas serem abertas ao público.',
