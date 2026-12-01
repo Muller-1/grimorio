@@ -253,6 +253,7 @@ function AbilitySelect({
   max,
   exclude,
   allowed = ABILITY_KEYS,
+  allowAtMax = false,
   placeholder,
 }: {
   id: string;
@@ -262,6 +263,8 @@ function AbilitySelect({
   max: number;
   exclude?: AbilityKey | undefined;
   allowed?: readonly AbilityKey[];
+  /** Talento: o atributo no máximo continua na lista (o talento vale pelo resto). */
+  allowAtMax?: boolean;
   placeholder: string;
 }) {
   return (
@@ -273,8 +276,9 @@ function AbilitySelect({
     >
       <option value="">{placeholder}</option>
       {allowed.map((k) => (
-        <option key={k} value={k} disabled={k === exclude || scores[k] >= max}>
+        <option key={k} value={k} disabled={k === exclude || (!allowAtMax && scores[k] >= max)}>
           {tl.abilityOption(t.abilities[k], scores[k])}
+          {allowAtMax && scores[k] >= max ? ` — ${tl.abilityAtMax}` : ''}
         </option>
       ))}
     </Select>
@@ -303,6 +307,7 @@ function FeatPick({
       (f.repeatable || !taken.has(`Talento: ${f.name}`) || f.id === pick?.id),
   );
   const feat = feats.find((f) => f.id === pick?.id);
+  const featMax = feat?.abilityIncrease?.max ?? 20;
   const meetsReq = (f: (typeof feats)[number]) =>
     !f.requiresAbility || f.requiresAbility.some((a) => ctx.scores[a] >= 13);
   const set = (next: Partial<LevelChoice>) =>
@@ -363,10 +368,19 @@ function FeatPick({
               ctx.setPicks(slot.key, [next]);
             }}
             scores={ctx.scores}
-            max={feat?.abilityIncrease?.max ?? 20}
+            max={featMax}
             allowed={feat?.abilityIncrease?.from ?? ABILITY_KEYS}
+            allowAtMax
             placeholder={tl.featAbilityNone}
           />
+          {pick.ability && ctx.scores[pick.ability] >= featMax ? (
+            <p
+              className="mt-1 text-xs text-muted"
+              data-testid={`choice.${slot.key}.ability-capped`}
+            >
+              {tl.featAbilityCapped(t.abilities[pick.ability], featMax)}
+            </p>
+          ) : null}
         </div>
       ) : null}
     </div>

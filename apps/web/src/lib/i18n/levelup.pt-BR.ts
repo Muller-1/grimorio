@@ -88,6 +88,9 @@ export const levelUpPtBR = {
   featOtherName: 'Nome do talento',
   featAbility: 'Atributo que o talento aumenta (+1)',
   featAbilityNone: 'Nenhum',
+  abilityAtMax: 'já no máximo',
+  featAbilityCapped: (name: string, max: number) =>
+    `${name} já está em ${max} e não passa disso: o talento vale, mas o atributo não aumenta.`,
   featRequires: (names: string) => `Exige ${names} 13 ou mais`,
   featPrerequisite: (text: string) => `Pré-requisito: ${text}.`,
   featBook: 'do livro',

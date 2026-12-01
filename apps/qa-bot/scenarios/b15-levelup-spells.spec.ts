@@ -117,6 +117,33 @@ test.describe('B15 — subida de nível, magias e habilidades', { tag: '@B15' },
     expect(sheet.build.abilities.str).toBe(16);
   });
 
+  test('Talento com o atributo já em 20: pode ser escolhido e avisa que não aumenta', async ({
+    page,
+  }) => {
+    const start = sheetOf('barbarian', 3, { str: 20, con: 14 });
+    start.progression = { classId: 'barbarian', subclassId: 'berserker', levels: [] };
+    await withSheet(page, start);
+    await page.getByTestId('levelup.open').click();
+    await page.getByTestId('levelup.confirm').click();
+    await nextUntil(page, 'levelup.level.4');
+    await page.getByTestId('levelup.next').click();
+
+    await page.locator('[data-testid$=".mode.feat"]').check();
+    await page.locator('select[data-testid$=".feat"]').selectOption('great-weapon-master');
+    const ability = page.locator('[data-testid^="ability-select."]').first();
+    await expect(ability.locator('option[value="str"]')).toBeEnabled();
+    await ability.selectOption('str');
+    await expect(page.locator('[data-testid$=".ability-capped"]')).toBeVisible();
+    await expect(page.getByTestId('levelup.next')).toBeEnabled();
+    await nextUntil(page, 'levelup.summary');
+    await page.getByTestId('levelup.apply').click();
+
+    const sheet = await sheetNow(page);
+    expect(sheet.build.level).toBe(4);
+    expect(sheet.build.abilities.str).toBe(20);
+    expect(sheet.features.some((f) => f.name.includes('Mestre em Armas Grandes'))).toBe(true);
+  });
+
   test('Fúria + Ataque Imprudente ligam o Frenesi no dano do 1º acerto', async ({ page }) => {
     const s = sheetOf('barbarian', 3, { str: 16 });
     s.progression!.subclassId = 'berserker';
