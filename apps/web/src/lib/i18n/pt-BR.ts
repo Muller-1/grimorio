@@ -126,6 +126,7 @@ export const ptBR = {
     terms: 'Termos',
     privacy: 'Privacidade',
     support: 'Apoie o projeto',
+    discord: 'Discord',
     compat: 'Compatível com a 5ª edição. Projeto independente, sem vínculo com a editora do jogo.',
     version: (version: string) => `v${version}`,
     build: (commit: string) => `Código ${commit}`,
@@ -720,6 +721,10 @@ export const ptBR = {
           ],
         },
       ],
+      communityTitle: 'Comunidade',
+      communityText:
+        'No servidor do Grimório no Discord você conversa com outras mesas, procura grupo, acompanha as novidades e, apoiando a partir da Bola de Fogo, vota no que vem a seguir.',
+      communityButton: 'Entrar no Discord',
       where: 'Para onde vai o apoio',
       whereText:
         'Hoje o Grimório roda em planos gratuitos: o servidor dorme quando ninguém usa e leva alguns segundos para acordar. O apoio paga as melhorias conforme o site cresce: servidor sempre ligado e mais rápido, banco de dados maior e o domínio. Apoiar nunca libera funções do site.',

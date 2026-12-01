@@ -48,6 +48,9 @@ export const siteConfig = {
     url: httpsOrEmpty(env.VITE_SUPPORT_URL),
   },
 
+  /** Convite do servidor no Discord (permanente; público, por isso fica no código). */
+  discordUrl: 'https://discord.gg/z5fWDcKt2F',
+
   /** VITE_CONTACT_EMAIL: e-mail para pedidos sobre dados. Vazio = usa o "Relatar problema". */
   contactEmail: emailOrEmpty(env.VITE_CONTACT_EMAIL),
 

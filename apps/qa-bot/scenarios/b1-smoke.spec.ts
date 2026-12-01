@@ -35,6 +35,9 @@ test.describe('B1 — fumaça', { tag: '@B1' }, () => {
     ] as const) {
       await expect(page.getByTestId(`support.tier.${id}`)).toContainText(price);
     }
+    const discord = 'https://discord.gg/z5fWDcKt2F';
+    await expect(page.getByTestId('support.discord')).toHaveAttribute('href', discord);
+    await expect(page.getByTestId('footer.discord')).toHaveAttribute('href', discord);
     expect(await seriousA11yViolations(page)).toEqual([]);
   });
 

@@ -121,6 +121,20 @@ export function SupportPage() {
         </ul>
       </section>
       <section>
+        <h2 className="font-display text-lg font-bold">{s.communityTitle}</h2>
+        <p className="mt-2 text-muted">{s.communityText}</p>
+        <Button asChild variant="outline" className="mt-3">
+          <a
+            href={siteConfig.discordUrl}
+            target="_blank"
+            rel="noreferrer"
+            data-testid="support.discord"
+          >
+            {s.communityButton}
+          </a>
+        </Button>
+      </section>
+      <section>
         <h2 className="font-display text-lg font-bold">{s.where}</h2>
         <p className="mt-2 text-muted">{s.whereText}</p>
       </section>

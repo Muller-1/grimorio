@@ -149,6 +149,9 @@ function MobileMenu() {
             <Link to="/comecar" className={item}>
               {t.footer.start}
             </Link>
+            <a href={siteConfig.discordUrl} target="_blank" rel="noreferrer" className={item}>
+              {t.footer.discord}
+            </a>
             <Link to="/configuracoes" className={item} data-testid="nav.menu.settings">
               {t.nav.settings}
             </Link>
@@ -258,6 +261,15 @@ function Footer() {
           <Link to="/apoie" className={link}>
             {t.footer.support}
           </Link>
+          <a
+            href={siteConfig.discordUrl}
+            target="_blank"
+            rel="noreferrer"
+            className={link}
+            data-testid="footer.discord"
+          >
+            {t.footer.discord}
+          </a>
           <Link to="/creditos" className={link}>
             {t.footer.credits}
           </Link>
