@@ -11,6 +11,9 @@ import { Button } from '@/components/ui/button';
 import { t } from '@/lib/i18n';
 import { useMotion } from '@/lib/preferences';
 
+/** Rolagens que a página mostra; o resto fica no "Exibir tudo". */
+const HISTORY_PREVIEW = 8;
+
 /** Rolador de dados (Etapa 7): expressão livre, rolagem rápida, atalhos, histórico. */
 export default function DicePage() {
   const history = useDiceStore((s) => s.history);
@@ -82,7 +85,7 @@ export default function DicePage() {
             ) : null
           }
         >
-          <RollHistory entries={older} />
+          <RollHistory entries={older} limit={HISTORY_PREVIEW} />
         </Panel>
       </div>
 

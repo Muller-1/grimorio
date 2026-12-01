@@ -951,6 +951,7 @@ export const ptBR = {
     resultTitle: 'Última rolagem',
     historyTitle: 'Histórico desta sessão',
     historyEmpty: 'Nenhuma rolagem ainda.',
+    historyShowAll: (n: number) => `Exibir tudo (${n})`,
     clearHistory: 'Limpar histórico',
     total: 'Total',
     dropped: 'descartado',

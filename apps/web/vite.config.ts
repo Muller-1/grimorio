@@ -59,7 +59,7 @@ export default defineConfig({
             // e as contas da bandeja de dados do botão flutuante (tray.ts), que vão com o botão.
             {
               name: 'dice',
-              test: /src[\\/]features[\\/]dice[\\/](?!components[\\/](RollTray|ShortcutEditor)|tray\.ts)|packages[\\/]shared[\\/]src[\\/]dice[\\/]/,
+              test: /src[\\/]features[\\/]dice[\\/](?!components[\\/](RollTray|ShortcutEditor|RollHistoryDialog)|tray\.ts)|packages[\\/]shared[\\/]src[\\/]dice[\\/]/,
             },
             {
               name: 'rules',

@@ -41,6 +41,25 @@ test.describe('B11 — dados', { tag: '@B11' }, () => {
     }
   });
 
+  test('histórico mostra só as últimas; "Exibir tudo" abre a lista inteira', async ({
+    page,
+    seed,
+  }) => {
+    await openPage(page, '/dados');
+    await useSeed(page, seed);
+    // 12 rolagens: a última fica no destaque, as outras 11 vão para o histórico.
+    for (let n = 1; n <= 12; n++) {
+      await page.getByTestId('dice.input').fill(`1d20+${n}`);
+      await rollBy(page, () => page.getByTestId('dice.submit').click());
+    }
+    await expect(page.locator('[data-testid^="roll.history."]')).toHaveCount(8);
+    await expect(page.getByTestId('roll.history.0')).toContainText('1d20+11');
+    await page.getByTestId('roll.history-show-all').click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog.locator('[data-testid^="roll.history-all."]')).toHaveCount(11);
+    await expect(dialog.getByTestId('roll.history-all.10')).toContainText('1d20+1');
+  });
+
   test('rolagem rápida (quantidade + dado + somador)', async ({ page, seed }) => {
     await openPage(page, '/dados');
     await useSeed(page, seed);
