@@ -44,29 +44,13 @@ METRICS_TOKEN=… pnpm monitor                          # também mostra os núm
 3. Guarde o token só com você (gerenciador de senhas). Quem tem o token vê números da API
    (pedidos, tempos, CPU), nenhum dado de jogador.
 
-## 3. Manter a API acordada e avisar quando ela cair
-
-### 3.1 Gatilho agendado do Worker (já vem no código)
-
-O Worker do site chama `/health` da API a cada 10 minutos, das 09h à 01h no horário de Brasília
-(`triggers.crons` em `wrangler.jsonc`; a Cloudflare conta em UTC, por isso `12-23,0-3`). Assim a API
-não dorme enquanto alguém pode estar jogando, sem conta em serviço nenhum. Entra no ar junto com o
-próximo push na `main` (o "Workers Builds" aplica o gatilho). Confira no painel: Workers & Pages →
-`grimorio` → **Settings → Trigger Events**, e em **Logs** as chamadas agendadas.
-
-- Gasto no Render: 16 h por dia, ~480 das 750 horas grátis por mês. Para ficar ligado 24 h, troque o
-  cron por `*/10 * * * *` (~744 horas: só cabe **um** serviço grátis ligado o mês inteiro).
-- `/health` não consulta o banco: o Neon continua dormindo quando ninguém usa.
-- Se `API_ORIGIN` não estiver configurado, o gatilho não faz nada.
-- O gatilho não avisa quando a API cai. Para receber e-mail, use o monitor abaixo (opcional).
-
-### 3.2 Monitor externo com aviso por e-mail (UptimeRobot, grátis, opcional)
+## 3. Monitor externo com aviso por e-mail (UptimeRobot, grátis)
 
 Crie uma conta em uptimerobot.com e três monitores do tipo **HTTP(s)**:
 
 | Monitor          | Endereço                                                         | Intervalo  | Para quê                                                                   |
 | ---------------- | ---------------------------------------------------------------- | ---------- | -------------------------------------------------------------------------- |
-| API acordada     | `https://grimorio-api-k28f.onrender.com/health`                  | **5 min**  | avisa se ela cair (e cobre a madrugada, fora da janela do gatilho)        |
+| API acordada     | `https://grimorio-api-k28f.onrender.com/health`                  | **5 min**  | mantém a API acordada (sem "Acordando o servidor…") e avisa se ela cair    |
 | Site             | `https://grimorio.gustavomullercavalheiro2.workers.dev/dados`    | 5 min      | as páginas (Cloudflare)                                                    |
 | Caminho completo | `https://grimorio.gustavomullercavalheiro2.workers.dev/api/v1/status` | **60 min** | site → repasse → API → banco                                          |
 

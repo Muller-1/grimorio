@@ -10,7 +10,7 @@
 | Commit    | O quê                                                                                                   |
 | --------- | ------------------------------------------------------------------------------------------------------- |
 | `8cdbca1` | **4.1** Meus personagens: "Guardar na minha conta" para a ficha avulsa do navegador. Só o site.         |
-| `2c312e3` | **Servidor acordado:** gatilho agendado do Worker chama `/health` a cada 10 min, das 09h à 01h (Brasília). Entra no ar no próximo push na `main`. |
+| `2c312e3` | ~~Servidor acordado pelo Worker~~ — desfeito: o UptimeRobot chama `/health` (docs/monitoramento.md, seção 3). |
 | `d1220e1` | Créditos citam subclasses e equipamento "Do livro"; privacidade explica exportar/importar a ficha (.json). Data legal: 19/11/2026. |
 
 Conferido em `8cdbca1` e `d1220e1`: `pnpm check` (781 testes), `format:check`, `build`, `size`.

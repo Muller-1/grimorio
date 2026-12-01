@@ -51,7 +51,7 @@ function jsonError(status: number, message: string): Response {
 }
 
 /** Origem http(s) válida, sem caminho (ou `null`). */
-export function parseOrigin(value: string | undefined): URL | null {
+function parseOrigin(value: string | undefined): URL | null {
   if (!value) return null;
   try {
     const url = new URL(value.trim());
