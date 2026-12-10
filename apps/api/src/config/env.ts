@@ -95,6 +95,12 @@ const EnvSchema = z
     PROXY_SECRET: optionalText.pipe(
       z.string().min(32, 'deve ter pelo menos 32 caracteres').optional(),
     ),
+    /**
+     * Chave e segredo da API do Apoia.se (ADR-019), pedidos na Central de Suporte deles. Sem os
+     * dois, o apoio fica desligado: o site não mostra a caixa "Seu apoio".
+     */
+    APOIASE_API_KEY: optionalText,
+    APOIASE_API_SECRET: optionalText,
     /** API de teste (/__test__/*, plano v2, 15.4). Nunca em produção. */
     ENABLE_TEST_API: flag,
     TEST_API_TOKEN: z.string().optional(),

@@ -39,6 +39,11 @@ services:
         sync: false
       - key: GOOGLE_CLIENT_SECRET
         sync: false
+      # Da Central de Suporte do Apoia.se (ADR-019). Sem os dois, o apoio fica desligado.
+      - key: APOIASE_API_KEY
+        sync: false
+      - key: APOIASE_API_SECRET
+        sync: false
       # Gerados pelo Render. O PROXY_SECRET também vai para a Cloudflare (API_PROXY_SECRET).
       - key: AUTH_SECRET
         generateValue: true

@@ -8,6 +8,7 @@
  * da biblioteca; os nomes das colunas seguem o nosso padrão (snake_case).
  */
 import type { SheetSection } from '@grimorio/shared';
+import type { SupportTier } from '@grimorio/shared/support';
 import { sql } from 'drizzle-orm';
 import {
   boolean,
@@ -267,6 +268,31 @@ export const actionProposals = pgTable(
   },
   (t) => [index('action_proposals_character_idx').on(t.characterId, t.status)],
 );
+
+/**
+ * Apoio por assinatura (ADR-019): uma linha por conta que já conferiu o apoio. `paid_period` é
+ * o último mês com pagamento; o nível vale até a carência dele (`supportValidUntil`).
+ */
+export const supporters = pgTable('supporters', {
+  userId: uuid('user_id')
+    .primaryKey()
+    .references(() => users.id, { onDelete: 'cascade' }),
+  source: varchar('source', { length: 16 }).$type<'apoiase'>().notNull().default('apoiase'),
+  tier: varchar('tier', { length: 16 }).$type<SupportTier>(),
+  paidCents: integer('paid_cents').notNull().default(0),
+  paidPeriod: varchar('paid_period', { length: 7 }),
+  checkedAt: timestamp('checked_at', { withTimezone: true }).notNull(),
+  /** Consultas automáticas feitas em `attempts_period` (no máximo 3 por mês). */
+  attempts: smallint('attempts').notNull().default(0),
+  attemptsPeriod: varchar('attempts_period', { length: 7 }),
+  createdAt: createdAt(),
+});
+
+/** Consultas feitas ao Apoia.se em cada mês (o limite deles é 5.000). */
+export const supportApiUsage = pgTable('support_api_usage', {
+  period: varchar('period', { length: 7 }).primaryKey(),
+  count: integer('count').notNull(),
+});
 
 export type User = typeof users.$inferSelect;
 export type NewUser = typeof users.$inferInsert;

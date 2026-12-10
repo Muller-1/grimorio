@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { useLocation } from 'react-router';
 import { Button } from '@/components/ui/button';
 import { reportLink, siteConfig } from '@/app/config';
+import { SupportSlot } from '@/features/support/SupportSlot';
 import { t } from '@/lib/i18n';
 
 interface Section {
@@ -97,6 +98,7 @@ export function SupportPage() {
       ) : (
         <p className="rounded-lg border border-border bg-surface p-4 text-muted">{s.soon}</p>
       )}
+      <SupportSlot />
       <section>
         <h2 className="font-display text-lg font-bold">{s.tiersTitle}</h2>
         <p className="mt-2 text-muted">{s.tiersNote}</p>

@@ -899,6 +899,13 @@ export const ptBR = {
           ],
         },
         {
+          title: 'Apoio pelo Apoia.se',
+          body: [
+            'Se você tocar em "Já apoio — conferir", enviamos o e-mail da sua conta ao Apoia.se para saber se há um apoio pago com ele. Para quem já teve o apoio confirmado, o site confere de novo quando o mês vira. Se você nunca tocar no botão, nada é enviado.',
+            'Guardamos o nível do apoio, o valor pago no mês e as datas das conferências. Não recebemos nem guardamos dados de pagamento: eles ficam no Apoia.se, que segue a própria política de privacidade. Esses dados são apagados junto com a conta.',
+          ],
+        },
+        {
           title: 'Cookie de sessão',
           body: [
             'Ao entrar, o site grava um cookie de sessão, necessário para manter você conectado (dura até 30 dias ou até você sair). Não usamos cookies de publicidade nem de análise.',
