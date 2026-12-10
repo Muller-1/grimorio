@@ -10,6 +10,8 @@ import { authRoutes } from './modules/auth/routes';
 import { campaignRoutes } from './modules/campaigns/routes';
 import { characterRoutes } from './modules/characters/routes';
 import { proxyGuard } from './modules/proxy-guard';
+import { supportRoutes } from './modules/support/routes';
+import { apoiaseSource, type SupportSource } from './modules/support/source';
 import { systemRoutes } from './modules/system/routes';
 import { metrics, type MetricsOptions } from './plugins/metrics';
 import { rateLimit, type RateRule } from './plugins/rate-limit';
@@ -26,6 +28,8 @@ export interface BuildOptions {
    * próprias (ex.: limite 2) para conferir o 429.
    */
   rateLimit?: boolean | RateRule[];
+  /** Fonte do apoio por assinatura (os testes passam uma falsa). Padrão: o Apoia.se. */
+  supportSource?: SupportSource;
   /** Intervalos do medidor (os testes encurtam o resumo do minuto). */
   metrics?: MetricsOptions;
   /** Para onde vão as linhas do log (os testes leem o que foi escrito). Padrão: a saída padrão. */
@@ -75,6 +79,12 @@ export async function buildApp(env: Env, options: BuildOptions = {}): Promise<Fa
     await app.register(authRoutes);
     await app.register(characterRoutes);
     await app.register(campaignRoutes);
+    const { APOIASE_API_KEY: key, APOIASE_API_SECRET: secret } = env;
+    const source = options.supportSource ?? (key && secret ? apoiaseSource(key, secret) : null);
+    if (!source && (key || secret)) {
+      app.log.warn('apoiase: falta APOIASE_API_KEY ou APOIASE_API_SECRET; apoio desligado');
+    }
+    await app.register(supportRoutes, { source });
   }
   if (env.ENABLE_TEST_API) await app.register(testApi);
 

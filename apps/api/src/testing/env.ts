@@ -16,6 +16,8 @@ export function testEnv(overrides: Partial<Env> = {}): Env {
     AUTH_SECRET: 'segredo-de-teste-com-mais-de-32-caracteres',
     GOOGLE_CLIENT_ID: undefined,
     GOOGLE_CLIENT_SECRET: undefined,
+    APOIASE_API_KEY: undefined,
+    APOIASE_API_SECRET: undefined,
     ENABLE_TEST_API: false,
     ...overrides,
   };

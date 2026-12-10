@@ -7,6 +7,7 @@ import { Panel } from '@/components/ui/panel';
 import { RadioCard } from '@/components/ui/radio-card';
 import { SwitchTrack } from '@/components/ui/switch-track';
 import { useAuthStore } from '@/features/auth/store';
+import { SupportSlot } from '@/features/support/SupportSlot';
 import { ThemeOptions } from '@/features/theme/ThemePicker';
 import { t } from '@/lib/i18n';
 import { tst } from '@/lib/i18n/settings';
@@ -243,6 +244,8 @@ export default function SettingsPage() {
       </div>
 
       <div className="mt-6 space-y-4">
+        <SupportSlot />
+
         <Panel title={tst.comfort.title} bodyClassName="grid gap-5 md:grid-cols-2">
           <ThemeOptions />
           <MotionOptions />

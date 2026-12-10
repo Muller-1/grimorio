@@ -210,7 +210,7 @@ grimorio/
   habilidades que o site calcula; 011: inventário e ficha v3; 012: visual mais limpo e
   magias no assistente; 013: correções para uso real, servidor acordando e busca do Google; 014: campanha, parte 1;
   015: revisão do motor de regras; 016: monitoramento e teste de carga; 017: configurações
-  deste navegador; 018: subclasses do livro e listas de magia).
+  deste navegador; 018: subclasses do livro e listas de magia; 019: apoio pelo Apoia.se).
 - `docs/monitoramento.md` — o que cada serviço já mostra, `/api/v1/status`, `/metrics`,
   `pnpm monitor`, monitor externo com aviso por e-mail e o teste de carga (`pnpm load`).
 - `docs/publicacao.md` — passo a passo para colocar o site no ar, ligar o monitor B14, aparecer

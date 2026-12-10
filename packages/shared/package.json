@@ -9,7 +9,8 @@
   "exports": {
     ".": "./src/index.ts",
     "./campaign": "./src/campaign/contracts.ts",
-    "./metrics": "./src/metrics.ts"
+    "./metrics": "./src/metrics.ts",
+    "./support": "./src/support.ts"
   },
   "dependencies": {
     "zod": "^4.3.0"
